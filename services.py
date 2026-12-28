@@ -48,7 +48,7 @@ class RegistrationManager:
         if course_id in student.registered_course_ids:
             raise ValidationError("Student is already enrolled in this course.")
 
-        if course.is_full:
+        if len(course.enrolled_student_ids) >= course.capacity:
             raise CourseCapacityFullError(f"Course {course.course_code} has reached capacity.")
 
         # Prerequisite check
@@ -73,3 +73,11 @@ class RegistrationManager:
 
         course.enrolled_student_ids.append(student.id)
         student.registered_course_ids.append(course.id)
+
+    def submit_final_grade(self, student_id: str, course_id: str, grade: LetterGrade) -> None:
+        student = self.students.get(student_id)
+        if not student or course_id not in student.registered_course_ids:
+            raise ValidationError("Student is not enrolled in this course.")
+        student.registered_course_ids.remove(course_id)
+        if grade != LetterGrade.F:
+            student.passed_course_ids.append(course_id)
