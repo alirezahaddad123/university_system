@@ -4,11 +4,16 @@ from typing import List, Dict, Optional
 import uuid
 
 class LetterGrade(Enum):
-    A = 4.0
-    B = 3.0
-    C = 2.0
-    D = 1.0
-    F = 0.0
+    PLUS_A = ("A+", 4.0)
+    A = ("A", 4.0)
+    B = ("B", 3.0)
+    C = ("C", 2.0)
+    D = ("D", 1.0)
+    F = ("F", 0.0)
+
+    def __init__(self, label: str, points: float):
+        self.label = label
+        self.points = points
 
 class WeekDay(Enum):
     SATURDAY = "saturday"

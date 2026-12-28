@@ -18,7 +18,7 @@ class GpaCalculator:
         total_credits = 0
 
         for course, grade in course_grades:
-            points = course.credit_units * grade.value
+            points = course.credit_units * grade.points
             total_quality_points += points
             total_credits += course.credit_units
 
