@@ -47,7 +47,8 @@ class RegistrationManager:
 
         if course_id in student.registered_course_ids:
             raise ValidationError("Student is already enrolled in this course.")
-
+        
+        credit_ceiling_max = student.max_credit_ceiling
         if len(course.enrolled_student_ids) >= course.capacity:
             raise CourseCapacityFullError(f"Course {course.course_code} has reached capacity.")
 
@@ -58,7 +59,7 @@ class RegistrationManager:
 
         # Credit ceiling check
         current_credits = sum(self.courses[cid].credit_units for cid in student.registered_course_ids)
-        if (current_credits + course.credit_units) > student.max_credit_ceiling:
+        if (current_credits + course.credit_units) > student.credit_ceiling_max:
             raise CreditLimitExceededError("Registration exceeds student's allowed credit limit.")
 
         # Time slot collision check
