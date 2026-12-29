@@ -11,8 +11,8 @@ from services import GpaCalculator, RegistrationManager
     ([(3, LetterGrade.A), (3, LetterGrade.B)], 3.5),
     ([(4, LetterGrade.A), (2, LetterGrade.C)], 3.33),
     ([(3, LetterGrade.F), (3, LetterGrade.D)], 0.5),
-    ([(1, LetterGrade.PLUS_A), (4, LetterGrade.B)], 3.2),
-    ([(2, LetterGrade.PLUS_A), (3, LetterGrade.A)], 4.0),
+    ([(1, LetterGrade.A_PLUS), (4, LetterGrade.B)], 3.2),
+    ([(2, LetterGrade.A_PLUS), (3, LetterGrade.A)], 4.0),
 ])
 def test_gpa_weighted_calculation(credits_grade_list, expected_gpa):
     pairs = [(UniversityCourse(credit_units=c), g) for c, g in credits_grade_list]
