@@ -4,7 +4,7 @@ from typing import List, Dict, Optional
 import uuid
 
 class LetterGrade(Enum):
-    PLUS_A = ("A+", 4.0)
+    A_PLUS = ("A+", 4.0)
     A = ("A", 4.0)
     B = ("B", 3.0)
     C = ("C", 2.0)
