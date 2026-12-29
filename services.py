@@ -59,7 +59,7 @@ class RegistrationManager:
 
         # Credit ceiling check
         current_credits = sum(self.courses[cid].credit_units for cid in student.registered_course_ids)
-        if (current_credits + course.credit_units) > student.credit_ceiling_max:
+        if (current_credits + course.credit_units) > credit_ceiling_max:
             raise CreditLimitExceededError("Registration exceeds student's allowed credit limit.")
 
         # Time slot collision check
